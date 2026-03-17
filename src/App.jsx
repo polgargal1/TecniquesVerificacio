@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Header from './components/Header';
 import PodcastPlayer from './components/PodcastPlayer';
 import PromoVideo from './components/PromoVideo';
 import Transcript from './components/Transcript';
 
 function App() {
+  const [currentTime, setCurrentTime] = useState(0);
   return (
     <div className="app-container">
       <a href="#main-content" className="skip-link">Saltar al contenido principal</a>
@@ -13,17 +14,18 @@ function App() {
 
       <main id="main-content">
         <section className="hero">
-          <h2>Desmitificando la Accesibilidad Web</h2>
-          <p>Únete a nosotros mientras exploramos las herramientas, técnicas y la importancia de construir una web que funcione para todos.</p>
+          <h2>Podcast PolGarGal 2DAW</h2>
+          <p>Este es mi podcast que he creado para la práctica de diseño, he cargado un archivo de un podcast de Jordi Wild hablando sobre Jeffrey Epstein y su relación con la ciudad de Barcelona</p>
+          <img src="/public/jordiwild1.avif" alt="Imagen del podcast" />
         </section>
 
         <div className="content-grid two-cols">
           <div>
-            <PodcastPlayer />
+            <PodcastPlayer onTimeUpdate={setCurrentTime} />
             <PromoVideo />
           </div>
           <div>
-            <Transcript />
+            <Transcript currentTime={currentTime} />
           </div>
         </div>
       </main>

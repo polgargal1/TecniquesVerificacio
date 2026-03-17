@@ -85,6 +85,7 @@ header h1 {
   font-weight: 700;
   background: linear-gradient(to right, #60a5fa, #a78bfa);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -180,10 +181,29 @@ video {
   margin: 0 0 1rem 0;
 }
 
+.transcript-line {
+  transition: all 0.3s ease;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border-left: 4px solid transparent;
+}
+
+.transcript-line.active {
+  background: rgba(59, 130, 246, 0.2); /* Azul translúcido */
+  border-left: 4px solid var(--primary);
+  transform: scale(1.02);
+  transform-origin: left;
+}
+
 .speaker {
   font-weight: bold;
   color: var(--primary);
 }
+
+.transcript-line.active .speaker {
+  color: #60a5fa; /* Azul claro resaltado */
+}
+
 
 footer {
   text-align: center;

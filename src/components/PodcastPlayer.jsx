@@ -1,15 +1,21 @@
 import React, { useRef } from 'react';
 
-function PodcastPlayer() {
+function PodcastPlayer({ onTimeUpdate }) {
   const audioRef = useRef(null);
 
   const handlePlay = () => audioRef.current?.play();
   const handlePause = () => audioRef.current?.pause();
 
+  const handleTimeUpdate = (e) => {
+    if (onTimeUpdate) {
+      onTimeUpdate(e.target.currentTime);
+    }
+  };
+
   return (
     <section id="podcast-player" className="player-container glass-panel" aria-labelledby="player-title">
-      <h2 id="player-title" className="section-title">Último Episodio: Desmitificando la Accesibilidad Web</h2>
-      <p>En este episodio, discutimos los principios básicos de WCAG, HTML semántico y cómo construir experiencias digitales inclusivas.</p>
+      <h2 id="player-title" className="section-title">Último Episodio: Jeffrey Epstein y su red de chicas en Barcelona</h2>
+      <p>En este episodio, discutimos y exponemos las últimas noticias sobre Jeffrey Epstein, hablamos sobre su recién descubrimiento de una red de chicas menores que manejaba en la ciudad de Barcelona.</p>
       
       {/* 
         Usando un MP3 de muestra. En un escenario real, este sería el archivo de podcast real. 
@@ -20,8 +26,10 @@ function PodcastPlayer() {
         controls 
         preload="metadata"
         title="Podcast de Accesibilidad Web Episodio 1"
+        onTimeUpdate={handleTimeUpdate}
       >
-        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+        <source src="/mi-podcast.mp3" type="audio/mpeg" />
+
         Tu navegador no soporta el elemento de audio.
       </audio>
 

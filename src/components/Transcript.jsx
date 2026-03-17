@@ -1,18 +1,50 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
-function Transcript() {
+// Guion de ejemplo adaptado al tema. Los tiempos start/end están en segundos.
+// Para sincronizar el podcast real, deberás ajustar estos tiempos.
+const transcriptData = [
+  { id: 1, speaker: "Presentador", text: "Bienvenidos al último episodio de nuestro podcast.", start: 0, end: 5 },
+  { id: 2, speaker: "Invitado", text: "Hoy vamos a hablar sobre Jeffrey Epstein y su red de chicas en Barcelona.", start: 5, end: 12 },
+  { id: 3, speaker: "Presentador", text: "Así es. Recientemente han surgido nuevas informaciones que apuntan a que manejaba operaciones en la ciudad condal.", start: 12, end: 20 },
+  { id: 4, speaker: "Invitado", text: "Es un tema muy oscuro. Las investigaciones revelan que utilizaba contactos locales para establecer su red.", start: 20, end: 28 },
+  { id: 5, speaker: "Presentador", text: "¿Cuáles son las principales pruebas que apuntan a esta conexión con Barcelona?", start: 28, end: 35 },
+  { id: 6, speaker: "Invitado", text: "Se han encontrado registros de vuelos y testimonios que sitúan a varias personas clave en la ciudad durante fechas específicas.", start: 35, end: 45 },
+  { id: 7, speaker: "Presentador", text: "Impresionante. Seguiremos analizando estos documentos a medida que salgan a la luz.", start: 45, end: 55 },
+  { id: 8, speaker: "Invitado", text: "Sin duda. Es vital exponer la verdad y entender el alcance global de esta red.", start: 55, end: 65 }
+];
+
+function Transcript({ currentTime = 0 }) {
+  const containerRef = useRef(null);
+  const activeParagraphRef = useRef(null);
+
+  // Efecto para hacer auto-scroll a la línea activa
+  useEffect(() => {
+    if (activeParagraphRef.current && containerRef.current) {
+      activeParagraphRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }
+  }, [currentTime]);
+
   return (
     <section id="transcript" className="transcript-container glass-panel" aria-labelledby="transcript-title">
-      <h2 id="transcript-title" className="section-title">Transcripción del Episodio</h2>
-      <div className="transcript-content" tabIndex="0" aria-label="Contenido de la transcripción deslizable">
-        <p><span className="speaker">Presentador:</span> Bienvenidos al Podcast de A11y. Hoy hablamos de HTML semántico y por qué es tan importante.</p>
-        <p><span className="speaker">Invitado:</span> Gracias por invitarme. HTML semántico es la base de una página web accesible. Da un significado estructural a las tecnologías de asistencia como los lectores de pantalla.</p>
-        <p><span className="speaker">Presentador:</span> Exacto. Al usar una etiqueta `&lt;button&gt;` en vez de un `&lt;div&gt;` con un evento onclick, obtenemos enfoque desde el teclado y activación por tecla 'Enter' gratuitamente.</p>
-        <p><span className="speaker">Invitado:</span> ¡Sí! Y al utilizar niveles de encabezado correctos se ayuda a los usuarios a navegar por la página con eficiencia. Se trata de un índice básico del contenido.</p>
-        <p><span className="speaker">Presentador:</span> ¿Qué pasa con los archivos multimedia? Tal y como estamos haciendo hoy aquí, proveer una transcripción para audio y subtítulos para un vídeo es lo más importante.</p>
-        <p><span className="speaker">Invitado:</span> Absolutamente. Las transcripciones no son únicamente para gente sorda, son beneficiosas para todos; incluyendo personas en zonas ruidosas, y aquellos a los que les gusta leer.</p>
-        <p><span className="speaker">Presentador:</span> Ese es un gran punto a tratar. Y el hecho de incrustar esto directamente aquí en la interfaz como estamos haciendo ahora, fomenta la mejor experiencia para todos.</p>
-        <p><span className="speaker">Invitado:</span> Incorporar la transcripción al lado del reproductor es un excelente diseño a la hora de trabajar con sitios web. Los usuarios pueden utilizar fácilmente nuestras herramientas.</p>
+      <h2 id="transcript-title" className="section-title">Transcripción en Tiempo Real</h2>
+      <div className="transcript-content" tabIndex="0" aria-label="Contenido de la transcripción deslizable" ref={containerRef}>
+        {transcriptData.map((line) => {
+          // Determina si esta línea está siendo hablada en el segundo actual del audio
+          const isActive = currentTime >= line.start && currentTime < line.end;
+          
+          return (
+            <p 
+              key={line.id} 
+              ref={isActive ? activeParagraphRef : null}
+              className={`transcript-line ${isActive ? 'active' : ''}`}
+            >
+              <span className="speaker">{line.speaker}:</span> {line.text}
+            </p>
+          );
+        })}
       </div>
     </section>
   );

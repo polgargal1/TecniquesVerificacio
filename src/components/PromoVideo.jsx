@@ -4,7 +4,7 @@ function PromoVideo() {
   return (
     <section id="promo-video" className="video-container glass-panel" aria-labelledby="video-title">
       <h2 id="video-title" className="section-title">Tráiler del Podcast</h2>
-      <p>Mira una breve introducción a nuestra nueva serie sobre Accesibilidad Web.</p>
+      <p>Mira una breve introducción a nuestra nueva serie sobre Jordi Wild y Jeffrey Epstein.</p>
       
       {/* 
         Usando un video MP4 de muestra. En un escenario real, este sería el tráiler del podcast.
