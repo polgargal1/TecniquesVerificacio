@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Media and large assets
+*.mp4
+*.mp3
+*.wav
+*.mov
+*.avi
+*.mkv
+*.ogg
+*.webm
