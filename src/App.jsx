@@ -7,14 +7,14 @@ import Transcript from './components/Transcript';
 function App() {
   return (
     <div className="app-container">
-      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <a href="#main-content" className="skip-link">Saltar al contenido principal</a>
       
       <Header />
 
       <main id="main-content">
         <section className="hero">
-          <h2>Demystifying Web Accessibility</h2>
-          <p>Join us as we explore the tools, techniques, and importance of building a web that works for everyone.</p>
+          <h2>Desmitificando la Accesibilidad Web</h2>
+          <p>Únete a nosotros mientras exploramos las herramientas, técnicas y la importancia de construir una web que funcione para todos.</p>
         </section>
 
         <div className="content-grid two-cols">
@@ -29,8 +29,8 @@ function App() {
       </main>
 
       <footer>
-        <p>&copy; {new Date().getFullYear()} Accessibility Podcast. All rights reserved.</p>
-        <p><small>This work is licensed under a Creative Commons Attribution 4.0 International License.</small></p>
+        <p>&copy; {new Date().getFullYear()} Podcast de Accesibilidad. Todos los derechos reservados.</p>
+        <p><small>Este trabajo está bajo una Licencia Internacional Creative Commons Atribución 4.0.</small></p>
       </footer>
     </div>
   );
