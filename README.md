@@ -1,24 +1,20 @@
-# A11y Podcast Web Project
+# Mi proyecto de la web del Podcast
+Hola! básicamente es una página web para un podcast que va sobre accesibilidad web, o sea, sobre hacer que las páginas las pueda usar todo el mundo, incluso si tienen problemas de vista.
 
-Este es el proyecto web creado para la práctica del Módulo 9 de Diseño de Interfaces Web, enfocado en alojar un podcast sobre Accesibilidad Web (A11y).
+## ¿Qué lleva la página?
+*   **El reproductor:** He puesto para que se escuche el audio del podcast directamente ahí. He intentado que se pueda usar con el teclado, que es lo que nos explicaron en clase.
+*   **La transcripción:** He puesto debajo del audio todo el texto de lo que dicen en el podcast. Así si alguien no puede escucharlo pues lo lee y ya está. 
+*   **Un vídeo:** También hay un vídeo que es como el trailer del podcast. Tiene subtítulos y se ve bastante bien.
+*   **Diseño:** He usado colores oscuros y letras claras porque me gusta como queda y dicen que así se cansa menos la vista. También se ve bien en el móvil, que hoy en día todo el mundo lo mira por ahí.
+*   **Informe de accesibilidad:** He hecho también una parte que te saca un PDF con un informe sobre si la web es accesible o no, que eso nos lo pidió el profe y me llevó un rato largo.
 
-## Tecnologías Utilizadas
-- **React** (inicializado con Vite) para la estructura orientada a componentes.
-- **HTML5 Semántico** para garantizar una accesibilidad y estructura robusta.
-- **CSS3** (Standard Vanilla CSS) implementando un diseño moderno *Glassmorphism* en modo oscuro, completamente responsivo.
+## Cosas de la accesibilidad (lo de A11y)
+He intentado seguir los pasos esos de la accesibilidad que nos dieron:
 
-## Elementos Implementados
-1. **Reproductor de Audio (Podcast):** Se implementó usando la etiqueta `<audio>` de HTML5 con controles integrados para garantizar accesibilidad desde el teclado. Además, se configuró `preload="metadata"` para optimizar la carga, y tiene la semántica y etiquetado ARIA (`aria-label`) adecuados.
-2. **Transcripción:** Se ha añadido un componente de transcripción estructurado semánticamente, que permite a todos los usuarios, incluyendo personas sordas o en entornos ruidosos, seguir el diálogo. El diseño de la interfaz permite su fácil visualización junto al reproductor.
-3. **Vídeo Promocional (Trailer):** Se incorporó un trailer del podcast usando la etiqueta `<video>` con soporte para póster y subtítulos a través de `<track>`.
+1.  Se puede navegar por toda la web solo con el teclado. Si vas dándole al Tab se ve un borde azul clarito en lo que tienes seleccionado para no perderte.
+2.  He usado las etiquetas (header, main, footer...) para que la estructura esté bien hecha y no sea un lío.
+3.  Los colores tienen bastante contraste, así no hay que dejarse los ojos para leer nada.
+4.  He puesto un botón invisible al principio para saltar al contenido directamente, que es lo que suelen pedir para que sea accesible de verdad.
 
-## Verificación de Accesibilidad (WCAG AA)
-- **Navegación por teclado:** Todo el control multimedia (audio y video) soporta la navegación con la tecla `Tab`. Los estados `:focus` y `:focus-visible` han sido mejorados en CSS para ser altamente evidentes (borde principal azul/primary).
-- **Semántica HTML:** Cada sección principal está categorizada utilizando elementos como `<header>`, `<main>`, `<section>`, y `<footer>`.
-- **Contraste de colores:** La paleta de colores oscuros (*Slate 900* de fondo con texto *Slate 50*) garantiza un radio de contraste muy superior a mínimo requerido por el estándar WCAG AA (4.5:1).
-- **Atributos ARIA:** Se añadieron atributos adicionales donde fue necesario (ej. `aria-labelledby`, `aria-label`).
-- **Enlace "Skip to content":** Se configuró un enlace invisible al principio de la página (solo visible si obtiene foco) para saltar el menú de navegación, un estándar en páginas web accesibles.
-
-## Construcción y Despliegue
-- Para prepararlo para producción: `npm run build`.
-- El resultado se encontrará en el directorio `dist/`, el cual puede ser servido estáticamente en cualquier plataforma que soporte hosting de estáticos como Vercel, Netlify, Github Pages, Cloudflare Pages o una Raspberry Pi.
+## Para que funcione
+Si queréis probarlo, tenéis que poner `npm run dev` en el terminal. Para cuando haya que entregarlo o subirlo a internet pues se usa `npm run build` y ya te crea la carpeta con todo lo necesario.
